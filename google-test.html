@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Google OAuth Test - LearnSat</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f8f9fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .test-container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      color: #1a73e8;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .btn-google {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      margin: 10px;
+      min-width: 200px;
+      transition: all 0.3s;
+    }
+
+    .btn-google:hover {
+      background: #1557b0;
+      color: white;
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .user-info {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="test-container">
+    <div class="logo">
+      <i class="bi bi-mortarboard-fill me-2"></i>LearnSat
+    </div>
+    
+    <h3>Google OAuth Test</h3>
+    <p class="text-muted mb-4">Click the button below to test Google sign-in with real consent dialog</p>
+    
+    <!-- Google Sign-In Button -->
+    <button class="btn btn-google" onclick="testGoogleSignIn()">
+      <i class="bi bi-google me-2"></i>Sign in with Google
+    </button>
+    
+    <button class="btn btn-secondary" onclick="clearData()">
+      Clear Data
+    </button>
+    
+    <!-- Status Messages -->
+    <div id="status" class="status"></div>
+    
+    <!-- User Info Display -->
+    <div id="userInfo" class="user-info">
+      <img id="userAvatar" class="user-avatar" src="" alt="User Avatar">
+      <h5 id="userName"></h5>
+      <p id="userEmail" class="text-muted"></p>
+      <small id="loginMethod" class="badge bg-primary"></small>
+    </div>
+    
+    <div class="mt-4">
+      <a href="index.html" class="btn btn-outline-primary">Go to Homepage</a>
+    </div>
+  </div>
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    let googleInitialized = false;
+
+    // Initialize Google OAuth when page loads
+    window.onload = function() {
+      // Check if user is already logged in
+      checkExistingLogin();
+      
+      // Initialize Google OAuth
+      if (typeof google !== 'undefined' && google.accounts) {
+        try {
+          google.accounts.id.initialize({
+            client_id: '414628641080-r8v2i2o6j8j8j8j8j8j8j8j8j8j8j8j8.apps.googleusercontent.com', // Test Client ID
+            callback: handleGoogleResponse,
+            auto_select: false,
+            cancel_on_tap_outside: false
+          });
+          googleInitialized = true;
+          showStatus('Google OAuth services loaded successfully', 'success');
+        } catch (error) {
+          console.error('Google OAuth initialization error:', error);
+          showStatus('Google OAuth initialization failed', 'error');
+        }
+      } else {
+        setTimeout(() => {
+          if (typeof google !== 'undefined' && google.accounts) {
+            window.onload();
+          } else {
+            showStatus('Google Identity Services failed to load', 'error');
+          }
+        }, 2000);
+      }
+    };
+
+    // Handle Google OAuth response
+    function handleGoogleResponse(response) {
+      try {
+        console.log('Google response received:', response);
+        
+        // Parse the JWT token
+        const userInfo = parseJwt(response.credential);
+        console.log('Parsed user info:', userInfo);
+        
+        // Store user data
+        const userData = {
+          name: userInfo.name,
+          email: userInfo.email,
+          picture: userInfo.picture,
+          given_name: userInfo.given_name,
+          family_name: userInfo.family_name,
+          loginTime: new Date().toISOString(),
+          loginMethod: 'google'
+        };
+        
+        localStorage.setItem('learnsat_user', JSON.stringify(userData));
+        localStorage.setItem('learnsat_logged_in', 'true');
+        
+        // Display user info
+        displayUserInfo(userData);
+        showStatus(`Welcome ${userInfo.given_name}! Google sign-in successful.`, 'success');
+        
+      } catch (error) {
+        console.error('Error processing Google response:', error);
+        showStatus('Failed to process Google sign-in response', 'error');
+      }
+    }
+
+    // Parse JWT token
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (error) {
+        console.error('JWT parsing error:', error);
+        throw error;
+      }
+    }
+
+    // Test Google Sign-In
+    function testGoogleSignIn() {
+      if (!googleInitialized) {
+        showStatus('Google services are still loading. Please wait...', 'error');
+        return;
+      }
+
+      try {
+        // First try Google One Tap
+        google.accounts.id.prompt((notification) => {
+          console.log('Google prompt notification:', notification);
+          
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            // If One Tap doesn't work, show the sign-in button
+            showGoogleButton();
+          }
+        });
+      } catch (error) {
+        console.error('Google sign-in error:', error);
+        showStatus('Google sign-in failed: ' + error.message, 'error');
+      }
+    }
+
+    // Show Google Sign-In Button
+    function showGoogleButton() {
+      // Create modal for Google button
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+      `;
+      
+      const container = document.createElement('div');
+      container.style.cssText = `
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+      `;
+      
+      container.innerHTML = `
+        <h4 style="margin-bottom: 20px;">Sign in with Google</h4>
+        <div id="googleButtonContainer"></div>
+        <button onclick="document.body.removeChild(this.closest('.modal'))" 
+                style="margin-top: 15px; padding: 8px 16px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer;">
+          Cancel
+        </button>
+      `;
+      
+      modal.className = 'modal';
+      modal.appendChild(container);
+      document.body.appendChild(modal);
+      
+      // Render Google button
+      google.accounts.id.renderButton(
+        container.querySelector('#googleButtonContainer'),
+        {
+          theme: 'outline',
+          size: 'large',
+          width: 300,
+          text: 'signin_with',
+          shape: 'rectangular'
+        }
+      );
+    }
+
+    // Display user info
+    function displayUserInfo(userData) {
+      const userInfo = document.getElementById('userInfo');
+      const userAvatar = document.getElementById('userAvatar');
+      const userName = document.getElementById('userName');
+      const userEmail = document.getElementById('userEmail');
+      const loginMethod = document.getElementById('loginMethod');
+      
+      userAvatar.src = userData.picture || 'https://via.placeholder.com/60x60/007bff/ffffff?text=' + (userData.given_name ? userData.given_name.charAt(0) : 'U');
+      userName.textContent = userData.name;
+      userEmail.textContent = userData.email;
+      loginMethod.textContent = userData.loginMethod.toUpperCase();
+      
+      userInfo.style.display = 'block';
+    }
+
+    // Check existing login
+    function checkExistingLogin() {
+      const isLoggedIn = localStorage.getItem('learnsat_logged_in');
+      const userData = localStorage.getItem('learnsat_user');
+      
+      if (isLoggedIn === 'true' && userData) {
+        try {
+          const user = JSON.parse(userData);
+          displayUserInfo(user);
+          showStatus('Already logged in', 'success');
+        } catch (error) {
+          console.error('Error parsing stored user data:', error);
+        }
+      }
+    }
+
+    // Clear data
+    function clearData() {
+      localStorage.removeItem('learnsat_logged_in');
+      localStorage.removeItem('learnsat_user');
+      document.getElementById('userInfo').style.display = 'none';
+      document.getElementById('status').style.display = 'none';
+      showStatus('Data cleared', 'success');
+    }
+
+    // Show status message
+    function showStatus(message, type) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = `status ${type}`;
+      status.style.display = 'block';
+      
+      if (type === 'success') {
+        setTimeout(() => {
+          status.style.display = 'none';
+        }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>

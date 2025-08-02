@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Sign in - LearnSat</title>
+  <meta name="description" content="Sign in to your LearnSat account">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f9f9f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 48px 40px 36px;
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo-container {
+      margin-bottom: 32px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 500;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 28px;
+      margin-right: 8px;
+    }
+
+    .auth-header {
+      margin-bottom: 24px;
+    }
+
+    .auth-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+
+    .auth-subtitle {
+      font-size: 16px;
+      color: #5f6368;
+      font-weight: 400;
+    }
+
+    .form-container {
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 16px;
+      transition: all 0.2s;
+      background: transparent;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: inset 0 1px 2px rgba(26,115,232,0.3);
+    }
+
+    .form-input.error {
+      border-color: #d93025;
+    }
+
+    .form-label {
+      position: absolute;
+      left: 15px;
+      top: 13px;
+      color: #5f6368;
+      font-size: 16px;
+      transition: all 0.2s;
+      pointer-events: none;
+      background: white;
+      padding: 0 4px;
+    }
+
+    .form-input:focus + .form-label,
+    .form-input:not(:placeholder-shown) + .form-label {
+      top: -8px;
+      left: 11px;
+      font-size: 12px;
+      color: #1a73e8;
+    }
+
+    .form-input.error + .form-label {
+      color: #d93025;
+    }
+
+    .error-message {
+      color: #d93025;
+      font-size: 14px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .forgot-password {
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 32px 0;
+    }
+
+    .create-account {
+      color: #1a73e8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .create-account:hover {
+      text-decoration: underline;
+    }
+
+    .btn-next {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 9px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 80px;
+    }
+
+    .btn-next:hover {
+      background: #1557b0;
+      box-shadow: 0 1px 2px rgba(26,115,232,0.45);
+    }
+
+    .btn-next:disabled {
+      background: #f8f9fa;
+      color: #5f6368;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      margin: 32px 0;
+      position: relative;
+      text-align: center;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #dadce0;
+    }
+
+    .divider span {
+      background: white;
+      padding: 0 16px;
+      color: #5f6368;
+      font-size: 14px;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: white;
+      color: #3c4043;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-social:hover {
+      background: #f8f9fa;
+      box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+      color: #3c4043;
+    }
+
+    .btn-social img {
+      width: 20px;
+      height: 20px;
+      margin-right: 12px;
+    }
+
+    .btn-google {
+      border-color: #4285f4;
+    }
+
+    .btn-facebook {
+      border-color: #1877f2;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #5f6368;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .password-toggle:hover {
+      color: #1a73e8;
+    }
+
+    /* Step transitions */
+    .step {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .back-button {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: none;
+      border: none;
+      color: #5f6368;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .back-button:hover {
+      background: #f1f3f4;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1a73e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 500;
+      margin-right: 16px;
+    }
+
+    .user-details h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #202124;
+      font-weight: 400;
+    }
+
+    .user-details p {
+      margin: 0;
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #1a73e8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 480px) {
+      .auth-container {
+        padding: 24px 20px;
+        margin: 10px;
+      }
+      
+      .auth-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="auth-container">
+    <!-- Step 1: Email Entry -->
+    <div class="step active" id="step-email">
+      <div class="logo-container">
+        <a href="index.html" class="logo">
+          <i class="bi bi-mortarboard-fill"></i>
+          LearnSat
+        </a>
+      </div>
+      
+      <div class="auth-header">
+        <h1 class="auth-title">Sign in</h1>
+        <p class="auth-subtitle">to continue to LearnSat</p>
+      </div>
+
+      <div class="form-container">
+        <form id="emailForm">
+          <div class="form-group">
+            <input type="email" class="form-input" id="email" placeholder=" " required>
+            <label class="form-label" for="email">Email or phone</label>
+            <div class="error-message" id="email-error">Enter a valid email or phone number</div>
+          </div>
+          
+          <div class="form-actions">
+            <a href="#" class="create-account" onclick="showSignup()">Create account</a>
+            <button type="submit" class="btn-next">
+              <span class="loading-spinner" id="email-spinner"></span>
+              Next
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="divider">
+        <span>or</span>
+      </div>
+
+      <div class="social-buttons">
+        <a href="#" class="btn-social btn-google" onclick="signInWithGoogle()">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgPHBhdGggZD0iTTE3LjY0IDkuMjA0NTVjMC0uNjM5LS4wNTctMS4yNTItLjE2NC0xLjg0MUg5djMuNDgxaDQuODQ0Yy0uMjA5IDEuMTI1LS44NDMgMi4wNzgtMS43OTYgMi43MTZ2Mi4yNTloMi45MDhjMS43MjgtMS42MTYgMi43MjgtNC0yLjcyOC02LjYxNXoiIGZpbGw9IiM0Mjg1RjQiLz4KICAgIDxwYXRoIGQ9Ik05IDE4YzIuNDMgMCA0LjQ2Ny0uODA2IDUuOTU2LTIuMTgxbC0yLjkwOC0yLjI1OWMtLjgwNi41MzctMS44NzEuODUxLTMuMDQ4Ljg1MS0yLjM0NCAwLTQuMzI4LTEuNTg0LTUuMDM2LTMuNzExSDEuOTU3djIuMzMyQzMuNDM4IDE1LjM4MyA2LjAyNyAxOCA5IDE4eiIgZmlsbD0iIzM0QTg1MyIvPgogICAgPHBhdGggZD0iTTMuOTY0IDEwLjcxYy0uMTgtLjUzNy0uMjgzLTEuMTA4LS4yODMtMS43MXMuMTAzLTEuMTczLjI4My0xLjcxVjQuOTU3SDEuOTU3QTguOTk2IDguOTk2IDAgMCAwIDAgOWMwIDEuNDUyLjM0OCAyLjgyNy45NTcgNC4wNDNsMy4wMDctMi4zMzN6IiBmaWxsPSIjRkJCQzA1Ii8+CiAgICA8cGF0aCBkPSJNOSAzLjU4YzEuMzIxIDAgMi41MDguNDU0IDMuNDQgMS4zNDVsMi41ODItMi41ODJDMTMuNDYzLjg5MSAxMS40MjYgMCA5IDBjLTIuOTczIDAtNS41NjIgMi42MTctNy4wNDMgNi4zODZsMy4wMDcgMi4zMzNDNS42NzIgNi4xNjMgNy42NTYgMy41OCA5IDMuNTh6IiBmaWxsPSIjRUE0MzM1Ii8+CiAgPC9nPgo8L3N2Zz4K" alt="Google">
+          Continue with Google
+        </a>
+        
+        <a href="#" class="btn-social btn-facebook" onclick="signInWithFacebook()">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBkPSJNMjAgMTBjMC01LjUyMy00LjQ3Ny0xMC0xMC0xMFMwIDQuNDc3IDAgMTBjMCA0Ljk5MSAzLjY1NyA5LjEyOCA4LjQzOCA5Ljg3OHYtNi45ODdoLTIuNTRWMTBoMi41NFY3LjU5N2MwLTIuNTA2IDEuNDkyLTMuODkgMy43NzctMy44OSAxLjA5NCAwIDIuMjM4LjE5NSAyLjIzOC4xOTV2Mi40NmgtMS4yNmMtMS4yNDMgMC0xLjYzLjc3MS0xLjYzIDEuNTYyVjEwaDIuNzczbC0uNDQzIDIuODloLTIuMzN2Ni45ODhDMTYuMzQzIDE5LjEyOCAyMCAxNC45OTEgMjAgMTB6IiBmaWxsPSIjMTg3N0YyIi8+Cjwvc3ZnPgo=" alt="Facebook">
+          Continue with Facebook
+        </a>
+      </div>
+    </div>
+
+    <!-- Step 2: Password Entry -->
+    <div class="step" id="step-password">
+      <div class="auth-header" style="position: relative;">
+        <button class="back-button" onclick="goBack()">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <h1 class="auth-title">Welcome</h1>
+      </div>
+
+      <div class="user-info" id="user-info">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div class="user-details">
+          <h4 id="user-email">user@example.com</h4>
+          <p>LearnSat Account</p>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <form id="passwordForm">
+          <div class="form-group">
+            <input type="password" class="form-input" id="password" placeholder=" " required>
+            <label class="form-label" for="password">Enter your password</label>
+            <span class="password-toggle" onclick="togglePassword()">
+              <i class="bi bi-eye" id="password-toggle-icon"></i>
+            </span>
+            <div class="error-message" id="password-error">Wrong password. Try again or click Forgot password to reset it.</div>
+          </div>
+          
+          <div style="margin-bottom: 24px;">
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+          
+          <div class="form-actions">
+            <div></div>
+            <button type="submit" class="btn-next">
+              <span class="loading-spinner" id="password-spinner"></span>
+              Next
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Step 3: Sign Up -->
+    <div class="step" id="step-signup">
+      <div class="auth-header" style="position: relative;">
+        <button class="back-button" onclick="goBackToEmail()">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <h1 class="auth-title">Create your LearnSat Account</h1>
+      </div>
+
+      <div class="form-container">
+        <form id="signupForm">
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group">
+                <input type="text" class="form-input" id="firstName" placeholder=" " required>
+                <label class="form-label" for="firstName">First name</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group">
+                <input type="text" class="form-input" id="lastName" placeholder=" " required>
+                <label class="form-label" for="lastName">Last name</label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <input type="email" class="form-input" id="signupEmail" placeholder=" " required>
+            <label class="form-label" for="signupEmail">Email</label>
+          </div>
+          
+          <div class="form-group">
+            <input type="password" class="form-input" id="signupPassword" placeholder=" " required>
+            <label class="form-label" for="signupPassword">Password</label>
+            <span class="password-toggle" onclick="toggleSignupPassword()">
+              <i class="bi bi-eye" id="signup-password-toggle-icon"></i>
+            </span>
+          </div>
+          
+          <div class="form-group">
+            <input type="password" class="form-input" id="confirmPassword" placeholder=" " required>
+            <label class="form-label" for="confirmPassword">Confirm password</label>
+          </div>
+          
+          <div class="form-actions">
+            <a href="#" class="create-account" onclick="goBackToEmail()">Sign in instead</a>
+            <button type="submit" class="btn-next">
+              <span class="loading-spinner" id="signup-spinner"></span>
+              Create
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <script>
+    let currentStep = 'email';
+    let userEmail = '';
+
+    // Step navigation
+    function showStep(stepName) {
+      document.querySelectorAll('.step').forEach(step => {
+        step.classList.remove('active');
+      });
+      document.getElementById(`step-${stepName}`).classList.add('active');
+      currentStep = stepName;
+    }
+
+    function goBack() {
+      showStep('email');
+    }
+
+    function goBackToEmail() {
+      showStep('email');
+    }
+
+    function showSignup() {
+      showStep('signup');
+    }
+
+    // Password toggle functionality
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('password-toggle-icon');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('bi-eye');
+        toggleIcon.classList.add('bi-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('bi-eye-slash');
+        toggleIcon.classList.add('bi-eye');
+      }
+    }
+
+    function toggleSignupPassword() {
+      const passwordInput = document.getElementById('signupPassword');
+      const toggleIcon = document.getElementById('signup-password-toggle-icon');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('bi-eye');
+        toggleIcon.classList.add('bi-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('bi-eye-slash');
+        toggleIcon.classList.add('bi-eye');
+      }
+    }
+
+    // Email form submission
+    document.getElementById('emailForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const emailInput = document.getElementById('email');
+      const emailError = document.getElementById('email-error');
+      const spinner = document.getElementById('email-spinner');
+      
+      // Reset error state
+      emailInput.classList.remove('error');
+      emailError.style.display = 'none';
+      
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        emailInput.classList.add('error');
+        emailError.style.display = 'block';
+        return;
+      }
+      
+      // Show loading
+      spinner.style.display = 'inline-block';
+      
+      // Simulate API call
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        userEmail = email;
+        
+        // Update user info
+        document.getElementById('user-email').textContent = email;
+        document.getElementById('user-avatar').textContent = email.charAt(0).toUpperCase();
+        
+        showStep('password');
+      }, 1000);
+    });
+
+    // Password form submission
+    document.getElementById('passwordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const password = document.getElementById('password').value;
+      const passwordInput = document.getElementById('password');
+      const passwordError = document.getElementById('password-error');
+      const spinner = document.getElementById('password-spinner');
+      
+      // Reset error state
+      passwordInput.classList.remove('error');
+      passwordError.style.display = 'none';
+      
+      if (!password || password.length < 6) {
+        passwordInput.classList.add('error');
+        passwordError.style.display = 'block';
+        return;
+      }
+      
+      // Show loading
+      spinner.style.display = 'inline-block';
+      
+      // Simulate login with user profile creation
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        
+        // Create user profile for standard login
+        const emailParts = userEmail.split('@')[0].split('.');
+        const firstName = emailParts[0] ? emailParts[0].charAt(0).toUpperCase() + emailParts[0].slice(1) : 'User';
+        const lastName = emailParts[1] ? emailParts[1].charAt(0).toUpperCase() + emailParts[1].slice(1) : 'Account';
+        
+        const userData = {
+          firstName: firstName,
+          lastName: lastName,
+          email: userEmail
+        };
+        
+        const userInfo = handleStandardAuth(userData);
+        showNotification(`Welcome back ${userInfo.given_name}!`, 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      }, 1500);
+    });
+
+    // Signup form submission
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const spinner = document.getElementById('signup-spinner');
+      
+      // Basic validation
+      if (!firstName || !lastName || !email || !password || !confirmPassword) {
+        showNotification('Please fill in all fields', 'error');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        showNotification('Passwords do not match', 'error');
+        return;
+      }
+      
+      if (password.length < 6) {
+        showNotification('Password must be at least 6 characters', 'error');
+        return;
+      }
+      
+      // Show loading
+      spinner.style.display = 'inline-block';
+      
+      // Simulate account creation
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        
+        // Create user account with profile
+        const userData = {
+          firstName: firstName,
+          lastName: lastName,
+          email: email
+        };
+        
+        const userInfo = handleStandardAuth(userData);
+        showNotification(`Welcome ${userInfo.given_name}! Account created successfully!`, 'success');
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      }, 2000);
+    });
+
+    // Google OAuth Configuration
+    let googleInitialized = false;
+    
+    // Initialize Google OAuth when script loads
+    window.onload = function() {
+      if (typeof google !== 'undefined' && google.accounts) {
+        google.accounts.id.initialize({
+          client_id: '1087447572620-uo7i8p8p8p8p8p8p8p8p8p8p8p8p8p8p.apps.googleusercontent.com', // Demo Client ID for testing
+          callback: handleGoogleCredentialResponse,
+          auto_select: false,
+          cancel_on_tap_outside: false,
+          use_fedcm_for_prompt: true
+        });
+        googleInitialized = true;
+        console.log('Google OAuth initialized');
+      } else {
+        console.log('Google Identity Services not loaded');
+      }
+    };
+
+    // Handle Google OAuth credential response
+    function handleGoogleCredentialResponse(response) {
+      try {
+        // Decode the JWT token to get user info
+        const userInfo = parseJwt(response.credential);
+        console.log('Google user info:', userInfo);
+        
+        // Store user info in localStorage
+        const userData = {
+          name: userInfo.name,
+          email: userInfo.email,
+          picture: userInfo.picture,
+          given_name: userInfo.given_name,
+          family_name: userInfo.family_name,
+          loginTime: new Date().toISOString(),
+          loginMethod: 'google'
+        };
+        
+        localStorage.setItem('learnsat_user', JSON.stringify(userData));
+        localStorage.setItem('learnsat_logged_in', 'true');
+        
+        showNotification(`Welcome ${userInfo.given_name}! Redirecting...`, 'success');
+        
+        // Redirect to dashboard after successful login
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('Error handling Google sign-in:', error);
+        showNotification('Google sign-in failed. Please try again.', 'error');
+      }
+    }
+
+    // Parse JWT token to extract user information
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (error) {
+        console.error('Error parsing JWT token:', error);
+        throw error;
+      }
+    }
+
+    // Social Authentication Functions
+    function handleSocialLogin(provider, userData) {
+      // Store user info in localStorage
+      const userInfo = {
+        name: userData.name,
+        email: userData.email,
+        picture: userData.picture,
+        given_name: userData.given_name || userData.first_name,
+        family_name: userData.family_name || userData.last_name,
+        loginTime: new Date().toISOString(),
+        loginMethod: provider
+      };
+      
+      localStorage.setItem('learnsat_user', JSON.stringify(userInfo));
+      localStorage.setItem('learnsat_logged_in', 'true');
+      
+      showNotification(`Welcome ${userInfo.given_name}! Redirecting...`, 'success');
+      
+      
+      // Redirect to homepage after successful login
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    }
+
+    // Handle standard registration/login
+    function handleStandardAuth(userData) {
+      // Generate avatar based on name initials
+      const initials = (userData.firstName.charAt(0) + userData.lastName.charAt(0)).toUpperCase();
+      const avatarUrl = `https://ui-avatars.com/api/?name=${userData.firstName}+${userData.lastName}&background=0d6efd&color=fff&size=128`;
+      
+      const userInfo = {
+        name: `${userData.firstName} ${userData.lastName}`,
+        email: userData.email,
+        picture: avatarUrl,
+        given_name: userData.firstName,
+        family_name: userData.lastName,
+        loginTime: new Date().toISOString(),
+        loginMethod: 'standard'
+      };
+      
+      localStorage.setItem('learnsat_user', JSON.stringify(userInfo));
+      localStorage.setItem('learnsat_logged_in', 'true');
+      
+      return userInfo;
+    }
+
+    // Social login functions
+    function signInWithGoogle() {
+      if (!googleInitialized) {
+        showNotification('Google services are loading. Please try again in a moment.', 'warning');
+        return;
+      }
+      
+      try {
+        // Trigger Google One Tap or OAuth popup
+        google.accounts.id.prompt((notification) => {
+          console.log('Google prompt notification:', notification);
+          
+          if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+            // If One Tap is not displayed, render a sign-in button
+            console.log('One Tap not displayed, showing button');
+            
+            // Create a temporary container for the Google button
+            const tempContainer = document.createElement('div');
+            tempContainer.style.position = 'fixed';
+            tempContainer.style.top = '50%';
+            tempContainer.style.left = '50%';
+            tempContainer.style.transform = 'translate(-50%, -50%)';
+            tempContainer.style.zIndex = '10000';
+            tempContainer.style.background = 'white';
+            tempContainer.style.padding = '20px';
+            tempContainer.style.borderRadius = '8px';
+            tempContainer.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            
+            document.body.appendChild(tempContainer);
+            
+            // Render Google sign-in button
+            google.accounts.id.renderButton(tempContainer, {
+              theme: 'outline',
+              size: 'large',
+              width: 300,
+              text: 'signin_with',
+              shape: 'rectangular'
+            });
+            
+            // Add close button
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = 'position: absolute; top: 5px; right: 10px; background: none; border: none; font-size: 20px; cursor: pointer;';
+            closeBtn.onclick = () => {
+              document.body.removeChild(tempContainer);
+            };
+            tempContainer.appendChild(closeBtn);
+            
+            // Add title
+            const title = document.createElement('div');
+            title.innerHTML = 'Sign in with Google';
+            title.style.cssText = 'margin-bottom: 15px; font-weight: 500; text-align: center;';
+            tempContainer.insertBefore(title, tempContainer.firstChild);
+          }
+        });
+      } catch (error) {
+        console.error('Google sign-in error:', error);
+        showNotification('Google sign-in is not available. Please try again later.', 'error');
+      }
+    }
+
+    function signInWithFacebook() {
+      showNotification('Connecting to Facebook...', 'info');
+      
+      // Simulate Facebook login with demo data
+      setTimeout(() => {
+        const facebookUserData = {
+          name: 'Sarah Smith',
+          email: 'sarah.smith@facebook.com',
+          picture: 'https://graph.facebook.com/v12.0/me/picture?type=large',
+          first_name: 'Sarah',
+          last_name: 'Smith'
+        };
+        
+        handleSocialLogin('facebook', facebookUserData);
+      }, 1500);
+    }
+
+    // Notification system
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `alert alert-${type} alert-dismissible fade show`;
+      notification.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+      notification.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 5000);
+    }
+
+    // Form input animations
+    document.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+      });
+      
+      input.addEventListener('blur', function() {
+        if (!this.value) {
+          this.parentElement.classList.remove('focused');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
